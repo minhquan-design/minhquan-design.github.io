@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lê Minh Quân — Giáo viên</title>
+  <meta name="description" content="Trang giới thiệu cá nhân và hồ sơ giảng dạy của Giáo viên Lê Minh Quân." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --light: #64748b;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    /* Thanh điều hướng nhỏ */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Phần đầu trang (Hero) */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      border: 2px solid #dbeafe;
+      object-fit: cover;
+    }
+
+    .hero-info h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .hero-role {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero-summary {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1e40af;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Các khối nội dung */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* Kinh nghiệm & Học vấn */
+    .timeline-item {
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .item-time {
+      font-size: 0.85rem;
+      color: var(--light);
+      font-weight: 500;
+      background: var(--bg);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .item-org {
+      font-size: 0.93rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .item-list {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .item-list li {
+      margin-bottom: 5px;
+    }
+
+    /* Kỹ năng */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Liên hệ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s;
+      background: var(--bg);
+    }
+
+    .contact-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      color: var(--light);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--light);
+      font-size: 0.85rem;
+      margin-top: 32px;
+    }
+
+    /* Tối ưu cho điện thoại */
+    @media (max-width: 640px) {
+      .container {
+        padding: 24px 16px 56px;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 20px;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .section {
+        padding: 22px 20px;
+      }
+
+      .nav {
+        justify-content: center;
+      }
+    }
+
+    /* Tối ưu khi in ra PDF */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .nav, .hero-actions, footer {
+        display: none;
+      }
+      .hero, .section {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Thanh điều hướng -->
+    <nav class="nav">
+      <a href="#" class="nav-brand">Lê Minh Quân</a>
+      <div class="nav-links">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#kinh-nghiem">Kinh nghiệm</a>
+        <a href="#ky-nang">Kỹ năng</a>
+        <a href="#hoc-van">Học vấn</a>
+        <a href="#lien-he">Liên hệ</a>
+      </div>
+    </nav>
+
+    <!-- Phần đầu trang -->
+    <header class="hero" id="gioi-thieu">
+      <!-- MẸO: Khi đã tải ảnh avatar.jpg lên GitHub, đổi dòng div dưới thành:
+           <img src="avatar.jpg" alt="Lê Minh Quân" class="avatar" /> -->
+      <div class="avatar" aria-label="Ảnh đại diện Lê Minh Quân">MQ</div>
+
+      <div class="hero-info">
+        <h1>Lê Minh Quân</h1>
+        <div class="hero-role">Giáo viên</div>
+        <p class="hero-summary">
+          Giáo viên tâm huyết với phương pháp giảng dạy trực quan, lấy người học làm trung tâm.
+          Tập trung xây dựng nền tảng kiến thức vững chắc, khơi gợi tư duy độc lập và ứng dụng
+          công nghệ hiện đại vào lớp học.
+        </p>
+        <div class="hero-actions">
+          <a href="#lien-he" class="btn btn-primary">Liên hệ ngay</a>
+          <button type="button" class="btn btn-outline" onclick="window.print()">In / Lưu CV (PDF)</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Kinh nghiệm làm việc -->
+    <section class="section" id="kinh-nghiem">
+      <h2 class="section-title">Kinh nghiệm làm việc</h2>
+
+      <div class="timeline-item">
+        <div class="item-header">
+          <span class="item-title">Giáo viên bộ môn [Tên môn học]</span>
+          <span class="item-time">2022 – Hiện tại</span>
+        </div>
+        <div class="item-org">Trường [Tên trường của bạn]</div>
+        <ul class="item-list">
+          <li>Trực tiếp giảng dạy, xây dựng giáo án điện tử và hệ thống bài tập phân hóa theo năng lực học sinh.</li>
+          <li>Phụ trách công tác chủ nhiệm, đồng hành cùng phụ huynh trong việc theo dõi tiến độ học tập.</li>
+          <li>Bồi dưỡng đội tuyển học sinh giỏi và hướng dẫn học sinh tham gia các kỳ thi cấp quận/thành phố.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="item-header">
+          <span class="item-title">Giáo viên thỉnh giảng / Gia sư chuyên sâu</span>
+          <span class="item-time">2019 – 2022</span>
+        </div>
+        <div class="item-org">Trung tâm Giáo dục [Tên trung tâm]</div>
+        <ul class="item-list">
+          <li>Giảng dạy các lớp ôn thi chuyển cấp và củng cố kiến thức nền tảng cho học sinh.</li>
+          <li>Biên soạn bộ tài liệu tự học ngắn gọn, dễ hiểu giúp học sinh cải thiện điểm số rõ rệt.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Kỹ năng chuyên môn -->
+    <section class="section" id="ky-nang">
+      <h2 class="section-title">Kỹ năng chuyên môn</h2>
+      <div class="skills-grid">
+        <span class="skill-tag">Thiết kế giáo án & Bài giảng</span>
+        <span class="skill-tag">Quản lý lớp học</span>
+        <span class="skill-tag">Giảng dạy trực tuyến</span>
+        <span class="skill-tag">Ứng dụng CNTT & AI trong dạy học</span>
+        <span class="skill-tag">Đánh giá năng lực học sinh</span>
+        <span class="skill-tag">Giao tiếp & Tư vấn phụ huynh</span>
+      </div>
+    </section>
+
+    <!-- Học vấn & Chứng chỉ -->
+    <section class="section" id="hoc-van">
+      <h2 class="section-title">Học vấn & Chứng chỉ</h2>
+
+      <div class="timeline-item">
+        <div class="item-header">
+          <span class="item-title">Cử nhân Sư phạm [Chuyên ngành]</span>
+          <span class="item-time">2015 – 2019</span>
+        </div>
+        <div class="item-org">Trường Đại học Sư phạm [Tên trường]</div>
+        <ul class="item-list">
+          <li>Tốt nghiệp loại Giỏi.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="item-header">
+          <span class="item-title">Chứng chỉ Nghiệp vụ & Bồi dưỡng</span>
+          <span class="item-time">2020 – 2024</span>
+        </div>
+        <ul class="item-list">
+          <li>Chứng chỉ Ứng dụng Công nghệ thông tin cơ bản / nâng cao.</li>
+          <li>Chứng chỉ Ngoại ngữ [VD: IELTS / VSTEP B2].</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Liên hệ & Mạng xã hội -->
+    <section class="section" id="lien-he">
+      <h2 class="section-title">Liên hệ & Mạng xã hội</h2>
+      <div class="contact-grid">
+        <a href="mailto:leminhquan@email.com" class="contact-card">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">leminhquan@email.com</span>
+        </a>
+        <a href="tel:0901234567" class="contact-card">
+          <span class="contact-label">Điện thoại / Zalo</span>
+          <span class="contact-value">0901 234 567</span>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <span class="contact-label">Facebook</span>
+          <span class="contact-value">fb.com/leminhquan</span>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">linkedin.com/in/leminhquan</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Lê Minh Quân.
+    </footer>
+  </div>
+</body>
+</html>
